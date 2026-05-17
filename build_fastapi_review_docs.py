@@ -216,7 +216,7 @@ STAGES = [
         ],
         "files": [
             ("main.py", "启动层", "用 lifespan 在应用启动时建表，并挂载路由。"),
-            ("database.py", "数据库层", "创建 engine、AsyncSessionLocal、create_tables、get_db。"),
+            ("database.py", "数据库层", "创建 engine、会话工厂、建表函数、get_db。"),
             ("models/base.py", "模型基类", "定义 DeclarativeBase，作为 ORM 模型共同父类。"),
             ("models/book.py", "模型层", "定义 Book 表字段 id/title/author/price/publisher。"),
             ("routers/book.py", "路由层", "通过 /book/db-test 验证数据库 session 注入。"),
@@ -375,7 +375,7 @@ STAGES = [
             ("models/book.py", "模型层", "书籍表结构。"),
             ("models/user.py", "模型层", "用户表结构，username 唯一，token 可为空。"),
             ("routers/book.py", "路由层", "书籍 CRUD 接口。"),
-            ("routers/user.py", "认证相关路由层", "注册、登录、make_token、get_current_user、获取用户信息。"),
+            ("routers/user.py", "认证相关路由层", "注册、登录、生成 token、当前用户依赖、获取用户信息。"),
         ],
         "knowledge": [
             "注册流程：接收 UserRegister -> 查 username 是否存在 -> 创建 User -> db.add -> flush -> 返回用户信息。",

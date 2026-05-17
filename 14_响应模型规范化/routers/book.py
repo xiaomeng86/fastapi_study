@@ -2,29 +2,13 @@ from fastapi import APIRouter,HTTPException,Depends,Query,HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
+from schemas.book import BookCreate,BookOut
 
 from models.book import Book
 
 
 from database import get_db
 
-from pydantic import BaseModel,Field
-class BookCreate(BaseModel):
-    title: str = Field(...,min_length=1,max_length=100)
-    author: str = Field(...,min_length=1,max_length=100)
-    price: int = Field(...,ge=0)
-    publisher: str = Field(...,min_length=1,max_length=100)
-
-class BookOut(BaseModel):
-    id: int
-    title: str
-    author: str
-    price: int
-    publisher: str
-
-    model_config={
-        "from_attributes":True
-    }
 
 router = APIRouter(prefix="/book",tags=["book"])
 
@@ -102,16 +86,12 @@ async def update_book(
     book.price = data.price
     book.publisher = data.publisher
 
+    book_data=BookOut.model_validate(book)
     return{
         "code":200,
         "message":"success",
-        "data":{
-            "id":book.id,
-            "title":book.title,
-            "author":book.author,
-            "price":book.price,
-            "publisher":book.publisher
-        }
+        "data":book_data
+
     }
 
 
